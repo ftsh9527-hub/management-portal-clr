@@ -1,8 +1,8 @@
 <clr-header [role]="role" [clr-nav-level]="1">
     <div class="branding">
         <a (click)="goHome()" class="nav-link">
-            <img class="nav-logo" src="{{ logoImg }}" alt="Logo" />
-        <span class="title">Management Portal</span>
+            <svg class="ecm-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 5v22M5 16h22"/><path class="ecm-needle" d="M16 8l3 8-3 8-3-8z"/></svg>
+        <span class="title">MCP Management Portal</span>
         </a>
     </div>
     <div class="header-nav" [clr-nav-level]="2">
@@ -16,7 +16,7 @@
         </button>
         <clr-dropdown-menu>
             @for (option of langs; track option.code) {
-                <div aria-label="option.code" clrDropdownItem (click)="changeLang(option.code)">{{ option.name }}</div>
+                <div [attr.aria-label]="option.name" clrDropdownItem (click)="changeLang(option.code)">{{ option.name }}</div>
             }
         </clr-dropdown-menu>
       </clr-dropdown>

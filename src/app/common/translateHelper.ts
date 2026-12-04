@@ -43,7 +43,7 @@ export const addLangs = (translate: TranslateService) => {
 
 export const loadLang = (translate: TranslateService): string => {
     const storedLocale = localStorage.getItem('locale');
-    const locale = storedLocale && langs.includes(storedLocale!) ? localStorage.getItem('locale') : 'en-GB';
+    const locale = 'en-GB';  // 每个版本只带自己的语言文件
     if (locale !== null) {
         translate.setDefaultLang(locale);
         translate.use(locale);
@@ -53,9 +53,14 @@ export const loadLang = (translate: TranslateService): string => {
 };
 
 export const changeLang = (translate: TranslateService, language: string) => {
+    localStorage.setItem('locale', language);
+    if (language !== 'en-GB') {
+        const p = window.location.pathname;
+        window.location.href = language === 'en-GB' ? '/en' + p : (p.replace(/^\/en(\/|$)/, '/') || '/');
+        return;
+    }
     translate.use(language);
     translate.setDefaultLang(language);
-    localStorage.setItem('locale', language);
 };
 
 export const getLang = (code: string ): string => {

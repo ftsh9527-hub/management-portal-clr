@@ -51,9 +51,12 @@ export class InputGeometryComponent {
 
   options = {
     layers: [
-      tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors' })
+      tileLayer('/charts/{z}/{x}/{y}.png', { tileSize: 512, zoomOffset: -1, maxZoom: 14, minNativeZoom: 1, maxNativeZoom: 9, attribution: 'Offline chart' }),
+      tileLayer('/charts/{z}/{x}/{y}.png', { tileSize: 512, zoomOffset: -1, maxZoom: 14, minZoom: 10, maxNativeZoom: 11 })
     ],
-    trackResize: false
+    trackResize: false,
+    minZoom: 1,
+    maxZoom: 14
   };
 
   drawnItems: FeatureGroup = featureGroup();

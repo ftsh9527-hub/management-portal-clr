@@ -56,6 +56,7 @@ export class LoginComponent {
   environmentName = AppConfig.ENVIRONMENT_NAME.toUpperCase();
   serviceProviderName = AppConfig.MP_NAME;
   serviceYear = AppConfig.MP_YEAR ?? new Date().getFullYear();
+  platformId = (AppConfig.IDP_NAMESPACE ?? '').toUpperCase();
   currentLang = "en-GB";
   currentLangName = "English";
   loggedIn = false;
@@ -72,7 +73,7 @@ export class LoginComponent {
   nextText = "Agree";
   isForNew = true;
   itemType = ItemType.OrgCandidate;
-  mrnPrefix = 'urn:mrn:mcp:org:'+AppConfig.IDP_NAMESPACE+':';
+  mrnPrefix = 'urn:mrn:mcp:entity:'+AppConfig.IDP_NAMESPACE+':';
   item: Organization = {name: "", email: "", address: "", country: "", mrn: "", url: ""};
   contactEmail = "";
   adminEmail = AppConfig.MP_CONTACT;

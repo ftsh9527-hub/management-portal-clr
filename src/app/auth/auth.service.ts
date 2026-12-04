@@ -24,7 +24,8 @@ export class AuthService {
   public async login() {
     const url = window.location;
     await this.keycloakService.login({
-        redirectUri: url.protocol + '//' + url.host + '/pages'
+        redirectUri: url.protocol + '//' + url.host + '/pages',
+        locale: 'en'
     });
 
     // Check authentication status after login

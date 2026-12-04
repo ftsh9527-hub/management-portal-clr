@@ -1,2 +1,106 @@
 /* You can add global styles to this file, and also import other style files */
 @import "node_modules/gramli-angular-notifier/styles"
+
+;
+
+/* ---- 登录后的皮肤（2026-11-24）：和登录页同一套配色。apply.py 追加到 src/styles.css 末尾 ----
+   界面库 Clarity 的按钮、链接、选中状态都取自蓝色色板，整体换成海洋蓝（主色 #1F8FD6，色相 204）；
+   顶栏、左侧菜单、页面背景单独设置；深色主题另配一套深海蓝。 */
+:root {
+    --cds-global-color-blue-50: hsl(204, 80%, 96%);
+    --cds-global-color-blue-75: hsl(204, 80%, 93%);
+    --cds-global-color-blue-100: hsl(204, 78%, 87%);
+    --cds-global-color-blue-200: hsl(204, 76%, 78%);
+    --cds-global-color-blue-300: hsl(204, 75%, 70%);
+    --cds-global-color-blue-400: hsl(204, 75%, 62%);
+    --cds-global-color-blue-500: hsl(204, 75%, 56%);
+    --cds-global-color-blue-600: hsl(204, 75%, 52%);
+    --cds-global-color-blue-700: hsl(204, 75%, 48%);
+    --cds-global-color-blue-800: hsl(204, 79%, 40%);
+    --cds-global-color-blue-900: hsl(206, 80%, 32%);
+    --cds-global-color-blue-1000: hsl(210, 80%, 22%);
+    --ecm-navy: #031026;
+    --ecm-navy-2: #0b2f5a;
+    --ecm-ocean: #1f8fd6;
+}
+
+/* 顶栏：深海蓝渐变（浅色、深色主题都一样） */
+.header,
+.header.header-6 {
+    --clr-header-bg-color: var(--ecm-navy);
+    --clr-header-6-bg-color: var(--ecm-navy);
+    background: linear-gradient(90deg, var(--ecm-navy) 0%, var(--ecm-navy-2) 100%);
+    border-bottom: 2px solid var(--ecm-ocean);
+}
+.header .branding .ecm-mark {
+    width: 26px;
+    height: 26px;
+    margin-right: 10px;
+    fill: none;
+    stroke: #7fbfef;
+    stroke-width: 1.5;
+}
+.header .branding .ecm-mark .ecm-needle {
+    fill: #7fbfef;
+    stroke: none;
+}
+.header .branding .title {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* 页面底色 */
+body:not([cds-theme="dark"]) .content-area {
+    background: #f3f6fa;
+}
+body[cds-theme="dark"] {
+    --cds-alias-object-container-background: #0a2443;
+}
+body[cds-theme="dark"] .content-area {
+    background: #061a33;
+}
+
+/* 左侧菜单：铺满整个高度；当前页是淡海洋蓝的底，左边一条海洋蓝竖条 */
+.content-container > .sidenav {
+    min-height: calc(100vh - 60px);
+    background: #e6edf5;
+    border-right: 1px solid #d5e0eb;
+}
+.content-container > .sidenav .clr-vertical-nav {
+    background: transparent;
+}
+.clr-vertical-nav .nav-link.active {
+    color: #0b2540;
+    background: #d3e8f8;
+    box-shadow: inset 3px 0 0 var(--ecm-ocean);
+}
+body[cds-theme="dark"] .content-container > .sidenav {
+    background: #041428;
+    border-right-color: #0e2a4d;
+}
+body[cds-theme="dark"] .clr-vertical-nav .nav-link.active {
+    color: #ffffff;
+    background: rgba(31, 143, 214, 0.25);
+}
+
+/* 浅色主题：当前所在的菜单组 */
+.clr-vertical-nav .nav-group.active .nav-group-trigger {
+    background: #d3e8f8;
+}
+body[cds-theme="dark"] .clr-vertical-nav .nav-group.active .nav-group-trigger {
+    background: rgba(31, 143, 214, 0.25);
+}
+/* 深色主题：表格的表头、底栏也用深海蓝 */
+body[cds-theme="dark"] .datagrid-header,
+body[cds-theme="dark"] .datagrid-header .datagrid-row,
+body[cds-theme="dark"] .datagrid-header .datagrid-row-sticky,
+body[cds-theme="dark"] .datagrid-header .datagrid-column,
+body[cds-theme="dark"] .datagrid-footer {
+    background: #0d2c50;
+}
+/* 仪表盘图表的“图例”标题：去掉深色方块 */
+.chart-legend .legend-title {
+    color: inherit;
+    background: transparent !important;
+}

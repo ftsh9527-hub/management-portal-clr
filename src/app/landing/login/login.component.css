@@ -1,21 +1,156 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');
-
-.login-header {
-    justify-content: flex-end;
-    margin-bottom: 6rem;
-}
-
-.login-logo img {
-    height: 160px;
-}
-
-.login-wrapper {
+/* 登录首页：深海蓝 + 离线海图背景（apply.py 生成，和 Keycloak 登录页同一套配色） */
+.el-page {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
     display: flex;
-    height: 100%;
-    background: url("/assets/images/sea_anim.svg");
-    background-size: 100%;
-    background-position: calc(580*(1rem/var(--cds-global-base))) 800;
-    background-repeat: no-repeat;
-    background-size: cover;
+    flex-direction: column;
+    color: #e6f0fa;
+    background: #031026 url("/assets/images/login-bg.jpg") center / cover no-repeat;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+.el-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+}
+.el-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+.el-mark svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #7fbfef;
+    stroke-width: 1.5;
+}
+.el-mark .el-needle {
+    fill: #7fbfef;
+    stroke: none;
+}
+/* 界面库给下拉按钮加了自己的颜色和边框，优先级更高，这里要用 !important */
+.el-top .el-lang {
+    padding: 6px 12px;
+    color: #e6f0fa !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.el-top .el-lang:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+.el-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 64px;
+    align-items: center;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    box-sizing: border-box;
+}
+.el-eyebrow {
+    margin: 0;
+    color: #7fbfef;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.el-hero h1 {
+    margin: 12px 0 16px;
+    color: #ffffff;
+    font-size: clamp(34px, 4.6vw, 56px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+}
+.el-hero h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin-top: 20px;
+    background: #1f8fd6;
+    border-radius: 2px;
+}
+.el-lead {
+    margin: 0;
+    color: #b8cde3;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+}
+.el-card {
+    padding: 36px 36px 28px;
+    color: #0b2540;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.el-card h2 {
+    margin: 0 0 8px;
+    color: #0b2540;
+    font-size: 24px;
+    font-weight: 600;
+}
+.el-card p {
+    margin: 0 0 24px;
+    color: #4a6280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.el-btn {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+.el-primary {
+    color: #ffffff;
+    background: #1f8fd6;
+    border: none;
+}
+.el-primary:hover {
+    background: #1677b8;
+}
+.el-ghost {
+    color: #1a6fae;
+    background: transparent;
+    border: 1px solid #1f8fd6;
+}
+.el-ghost:hover {
+    background: #eef6fc;
+}
+.el-link {
+    display: block;
+    margin-top: 18px;
+    color: #1a6fae;
+    font-size: 13px;
+    text-align: center;
+}
+.el-foot {
+    padding: 18px;
+    color: #8fa9c6;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+@media (max-width: 860px) {
+    .el-top { padding: 16px; }
+    .el-main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 16px; }
+    .el-card { padding: 28px 24px 22px; }
 }

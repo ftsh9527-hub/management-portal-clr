@@ -180,7 +180,7 @@ export class ItemViewComponent implements OnChanges {
             }
         }
         if (this.itemType === ItemType.OrgCandidate) {
-            this.adminUserMrnPrefix = getMrnPrefixFromOrgMrn(this.item.mrn);
+            this.adminUserMrnPrefix = getMrnPrefixFromOrgMrn(this.item.mrn, 'user');
         }
 
         if (this.itemType === ItemType.Organization && !this.hasEditPermission) {

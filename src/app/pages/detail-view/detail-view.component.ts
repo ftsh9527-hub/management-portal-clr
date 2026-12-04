@@ -25,7 +25,7 @@ import { catchError, firstValueFrom, Observable, of, throwError } from 'rxjs';
 import { AuthService } from 'src/app/auth/auth.service';
 import { InstanceDto, XmlDto } from 'src/app/backend-api/service-registry';
 import { ItemType, MCPComponentContext } from 'src/app/common/menuType';
-import { getMrnPrefixFromOrgMrn, isUserEditingTheirOwnData } from 'src/app/common/mrnUtil';
+import { getMrnPrefixFromOrgMrn, isUserEditingTheirOwnData, mrnTypeOf } from 'src/app/common/mrnUtil';
 import { mustIncludePatternValidator } from 'src/app/common/mustIncludeValidator';
 import { ItemManagerService } from 'src/app/common/shared/item-manager.service';
 import { loadLang } from 'src/app/common/translateHelper';
@@ -88,7 +88,7 @@ export class DetailViewComponent {
       this.authService.getOrgMrnFromToken().then(orgMrn => {
         this.orgMrn = orgMrn;
         if (this.isForNew) {
-          this.mrnPrefix = getMrnPrefixFromOrgMrn(orgMrn);
+          this.mrnPrefix = getMrnPrefixFromOrgMrn(orgMrn, mrnTypeOf(this.itemType));
           this.isEditing = true;
           this.item = { mrn: this.mrnPrefix };
         } else {

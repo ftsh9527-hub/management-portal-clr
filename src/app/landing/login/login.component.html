@@ -1,40 +1,37 @@
-<div class="login-wrapper">
-    <form class="login">
-      <div class="login-header">
-        <div class="actions">
-          <clr-dropdown>
-            <button class="btn btn-link btn-sm" clrDropdownTrigger>
-              Lang: {{currentLangName}}
-              <cds-icon shape="angle" direction="down"></cds-icon>
-            </button>
-            <clr-dropdown-menu>
-                @for (option of langs; track option.code) {
-                    <div aria-label="option.code" clrDropdownItem (click)="changeLang(option.code)">{{ option.name }}</div>
-                }
-            </clr-dropdown-menu>
-          </clr-dropdown>
-        </div>
-      </div>
-      <div class="login-body">
-        <div class="login-logo">
-          <img src="{{ loginLogoImg }}" alt="Logo" />
-        </div>
-        <section class="title">
-          {{ 'landing.title.serviceName' | translate }}
-          <div class="hint">{{environmentName}} {{ 'landing.title.environmentName' | translate }}</div>
-        </section>
-        <div class="login-group">
-          <button class="btn btn-primary" (click)="logIn()">{{ 'landing.button.login' | translate }}</button>
-          <button class="btn btn-warning-outline" (click)="openWizard()">{{ 'landing.button.register' | translate }}</button>
-          <a href="javascript://" class="signup" (click)="openRegInfoModal()">{{ 'landing.button.registerInfo' | translate }}</a>
-        </div>
-      </div>
-      <div class="login-footer">
-        <span class="copyright">{{serviceYear}} {{ serviceProviderName }}</span>
-        <a class="text-white" href="{{footerLink}}" target="_blank">{{ footerName }}</a>
-      </div>
-    </form>
+<div class="el-page">
+  <div class="el-top">
+    <div class="el-mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 5v22M5 16h22"/><path class="el-needle" d="M16 8l3 8-3 8-3-8z"/></svg>
+      <span>MCP</span>
+    </div>
+    <clr-dropdown>
+      <button class="el-lang" clrDropdownTrigger>
+        Language：{{currentLangName}}
+        <cds-icon shape="angle" direction="down"></cds-icon>
+      </button>
+      <clr-dropdown-menu clrPosition="bottom-right">
+        @for (option of langs; track option.code) {
+          <div [attr.aria-label]="option.name" clrDropdownItem (click)="changeLang(option.code)">{{ option.name }}</div>
+        }
+      </clr-dropdown-menu>
+    </clr-dropdown>
   </div>
+  <div class="el-main">
+    <section class="el-hero">
+      <p class="el-eyebrow">Maritime Connectivity Platform</p>
+      <h1>MCP Management Portal</h1>
+      <p class="el-lead">Identity registry · Service registry · Certificates</p>
+    </section>
+    <section class="el-card">
+      <h2>Welcome</h2>
+      <p>Sign in to manage the vessels, devices, users and services of your organization.</p>
+      <button type="button" class="el-btn el-primary" (click)="logIn()">{{ 'landing.button.login' | translate }}</button>
+      <button type="button" class="el-btn el-ghost" (click)="openWizard()">{{ 'landing.button.register' | translate }}</button>
+      <a href="javascript://" class="el-link" (click)="openRegInfoModal()">{{ 'landing.button.registerInfo' | translate }}</a>
+    </section>
+  </div>
+  <div class="el-foot">© {{serviceYear}} {{platformId}} {{footerName}}</div>
+</div>
 
 <clr-modal #regInfoModal [(clrModalOpen)]="regInfoOpened" [clrModalSize]="size">
     <div class="modal-title">

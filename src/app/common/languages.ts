@@ -14,13 +14,6 @@
  * limitations under the License.
  */
 
-export const langs = ['en-GB', 'ko-KR'];
+export const langs = ['zh-CN', 'en-GB'];
 
-export const languages = [ {
-        code: 'en-GB',
-        name: 'English',
-    },
-    {
-        code: 'ko-KR',
-        name: '한국어',
-    }];
+export const languages = [{ code: 'zh-CN', name: '简体中文' }, { code: 'en-GB', name: 'English' }];

@@ -14,9 +14,12 @@
  * limitations under the License.
  */
 
-export const getMrnPrefixFromOrgMrn = (orgMrn: string): string => {
+export const mrnTypeOf = (itemType: string): string =>
+    ({ device: 'device', user: 'user', vessel: 'vessel', mms: 'mms', service: 'instance' } as Record<string, string>)[itemType] ?? '';
+
+export const getMrnPrefixFromOrgMrn = (orgMrn: string, entityType: string = ''): string => {
     const list = orgMrn.split(':');
-    return list.slice(0,3).join(':')+':entity:'+list.slice(4,6).join(':')+":";
+    return list.slice(0,3).join(':')+':entity:'+list.slice(4,6).join(':')+':'+(entityType ? entityType+':' : '');
 }
 
 export const isUserEditingTheirOwnData = (userMrn: string, mrnInToken: string): boolean => {
