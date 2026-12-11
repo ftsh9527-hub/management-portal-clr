@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { describeBackendError } from 'src/app/common/backendError';
 import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -181,7 +182,7 @@ export class DetailViewComponent {
       },
       err => {
         this.notifierService.notify('error',
-          this.translate.instant('error.resource.creationFailed') + ' : ' + err.error.message);
+          this.translate.instant('error.resource.creationFailed') + ' : ' + describeBackendError(err));
         this.isLoading = false;
       },
       () => this.isLoading = false
@@ -203,7 +204,7 @@ export class DetailViewComponent {
       },
       err => {
         this.notifierService.notify('error',
-          this.translate.instant('error.resource.updateFailed') + ' : ' + err.error.message);
+          this.translate.instant('error.resource.updateFailed') + ' : ' + describeBackendError(err));
         this.isLoading = false;
       }
     );
@@ -229,7 +230,7 @@ export class DetailViewComponent {
             this.notifier.notify('success', this.translate.instant('success.xml.update'));
           },
           err => {
-            this.notifier.notify('error', this.translate.instant('error.xml.update') + ' : ' + err.error.message);
+            this.notifier.notify('error', this.translate.instant('error.xml.update') + ' : ' + describeBackendError(err));
           });
       }
       
@@ -269,7 +270,7 @@ export class DetailViewComponent {
         this.loadItem(this.orgMrn);
       },
       err => {
-        this.notifier.notify('error', this.translate.instant('error.resource.migrate')  + ' : '+ err.error.message);
+        this.notifier.notify('error', this.translate.instant('error.resource.migrate')  + ' : ' + describeBackendError(err));
       });
   }
 
@@ -289,7 +290,7 @@ export class DetailViewComponent {
       },
       err => {
         this.notifierService.notify('error',
-          this.translate.instant('error.resource.deletionFailed') + err.error.message);
+          this.translate.instant('error.resource.deletionFailed') + ' : ' + describeBackendError(err));
       }
     );
   }

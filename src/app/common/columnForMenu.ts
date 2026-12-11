@@ -137,7 +137,7 @@ export const ColumnForResource: Record<string, object> = {
       description: 'URL of organization',
       visibleFrom: ['detail', 'edit', 'edit-new'],
       required: true,
-      error: "Please enter a valid URL",
+      error: "Please enter a full URL starting with http:// or https://",
     },
     address: {
       title: 'Address',
@@ -624,7 +624,7 @@ export const ColumnForResource: Record<string, object> = {
       description: 'URL of organization',
       visibleFrom: ['detail', 'list', 'edit', 'edit-new'],
       required: true,
-      error: "Please enter a valid URL",
+      error: "Please enter a full URL starting with http:// or https://",
     },
     address: {
       title: 'Address',

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { describeBackendError } from 'src/app/common/backendError';
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import { ComponentsModule } from 'src/app/components/components.module';
 import { DeviceControllerService, OrganizationControllerService, Role, RoleControllerService, ServiceControllerService, ServicePatch, User, UserControllerService, VesselControllerService } from 'src/app/backend-api/identity-registry';
@@ -144,7 +145,7 @@ export class ListViewComponent implements OnInit {
       if (err.status === 403) {
         this.notifier.notify('error', this.translate.instant('error.resource.permissionError'));
       } else {
-        this.notifier.notify('error', this.translate.instant('error.resource.deletionFailed') + (err.error?.message || err.message));
+        this.notifier.notify('error', this.translate.instant('error.resource.deletionFailed') + ' : ' + describeBackendError(err));
       }
       throw err;
     };
@@ -255,17 +256,17 @@ export class ListViewComponent implements OnInit {
                 this.router.navigateByUrl('/pages/' + this.apiBase + '/organization');
               },
               err => {
-                this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.userCreation') + ": " + err.error?.message);
+                this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.userCreation') + ": " + describeBackendError(err));
               }
             );
           },
           err => {
-            this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.roleCreation') + ": " + err.error?.message);
+            this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.roleCreation') + ": " + describeBackendError(err));
           });
         
       },
       err => {
-        this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.general') + ": " + err.error?.message);
+        this.notifier.notify('error', this.translate.instant('error.resource.approveOrganization.general') + ": " + describeBackendError(err));
       });
   }
 

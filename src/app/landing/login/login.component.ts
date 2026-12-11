@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { describeBackendError } from 'src/app/common/backendError';
 import { Component, ViewChild } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import {NgIf} from "@angular/common";
@@ -159,7 +160,7 @@ export class LoginComponent {
       },
       err => {
         this.submissionFailed = true;
-        this.errMessage = err.error.message;
+        this.errMessage = describeBackendError(err);
         console.log(err);
       }
     );    

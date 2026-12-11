@@ -23,8 +23,8 @@ import {
     HttpRequest,
     HttpResponse
 } from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {map} from 'rxjs/operators';
+import {Observable, throwError} from 'rxjs';
+import {catchError, map} from 'rxjs/operators';
 
 // Matches a bare, unquoted "serialNumber" numeric value in raw JSON text, e.g. "serialNumber":123456789012345
 const SERIAL_NUMBER_PATTERN = /"serialNumber"\s*:\s*(-?\d+)(?![.\d])/g;
@@ -51,6 +51,24 @@ export class SerialNumberInterceptor implements HttpInterceptor {
 
         const textReq = req.clone({responseType: 'text'});
         return next.handle(textReq).pipe(
+            // The request now asks for text, so the body of a failed call arrives as a raw string.
+            // Callers expect the parsed object (err.error.message), as with a 'json' request.
+            catchError(err => {
+                if (err instanceof HttpErrorResponse && typeof err.error === 'string' && err.error.length > 0) {
+                    try {
+                        return throwError(() => new HttpErrorResponse({
+                            error: JSON.parse(err.error),
+                            headers: err.headers,
+                            status: err.status,
+                            statusText: err.statusText,
+                            url: err.url ?? undefined,
+                        }));
+                    } catch {
+                        // not JSON: keep the original error
+                    }
+                }
+                return throwError(() => err);
+            }),
             map(event => {
                 if (!(event instanceof HttpResponse) || typeof event.body !== 'string' || event.body.length === 0) {
                     return event;

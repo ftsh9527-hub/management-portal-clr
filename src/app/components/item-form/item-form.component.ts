@@ -320,7 +320,7 @@ export class ItemFormComponent {
       } else if (key === 'email') {
         formElements[key] = ['', [Validators.required, Validators.email]];
       } else if (key === 'url') {
-        const urlReg = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+        const urlReg = 'https?://([\\da-z.-]+)\\.([a-z.]{2,6})(:\\d+)?[/\\w .-]*/?';
         formElements[key] = ['', [Validators.required, Validators.pattern(urlReg)]];
       } else if (key === 'instanceAsDoc' || key === 'instanceAsXml') {
         formElements[key] = ['', value.required ? Validators.required : undefined];
