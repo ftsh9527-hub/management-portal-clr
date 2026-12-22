@@ -44,6 +44,7 @@ import {
 import {SecomSignerProvider} from "../../common/shared/secomSigning.service";
 import {AppConfig} from "../../app.config";
 import {describeBackendError} from 'src/app/common/backendError';
+import {toForgivingSearchParams} from 'src/app/common/searchPattern';
 import {CertificateBundle} from "../../common/certificateBundle";
 
 @Component({
@@ -253,7 +254,7 @@ export class SrSearchComponent implements OnInit, AfterViewInit, OnDestroy {
             if (!xactId) {
                 const secomSearchFilterObj = this.secomSearchMapper.toSearchFilterObject({
                     scope: this.localOnly,
-                    searchParams: this.searchParams,
+                    searchParams: toForgivingSearchParams(this.searchParams),
                     geometry: Object.keys(this.queryGeometry).length > 0
                         ? JSON.stringify(this.queryGeometry)
                         : undefined,

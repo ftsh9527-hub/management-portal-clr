@@ -18,6 +18,11 @@ import { QueryFieldInfo } from "./queryFieldInfo";
 
 export const srFieldInfo: QueryFieldInfo[] = [
 {
+    // not a SECOM parameter: see common/searchPattern.ts
+    name: 'Any field',
+    value: 'any',
+},
+{
     name: 'Name',
     value: 'name',
 },
