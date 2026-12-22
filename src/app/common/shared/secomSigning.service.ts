@@ -258,7 +258,8 @@ export class SecomSigningService {
         payload += '.';
 
         if (q.dataProductType && q.dataProductType.length > 0) {
-            payload += q.dataProductType[0];
+            // the search form gives one value as a plain string; [0] on a string would sign only its first letter
+            payload += Array.isArray(q.dataProductType) ? q.dataProductType[0] : q.dataProductType;
         }
         payload += '.';
 
@@ -281,7 +282,8 @@ export class SecomSigningService {
         payload += '.';
 
         if (q.unlocode && q.unlocode.length > 0) {
-            payload += q.unlocode[0];
+            // the search form gives one value as a plain string; [0] on a string would sign only its first letter
+            payload += Array.isArray(q.unlocode) ? q.unlocode[0] : q.unlocode;
         }
         payload += '.';
 
