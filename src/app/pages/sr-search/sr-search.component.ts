@@ -43,6 +43,7 @@ import {
 } from "../../common/shared/certificate-provider.service";
 import {SecomSignerProvider} from "../../common/shared/secomSigning.service";
 import {AppConfig} from "../../app.config";
+import {describeBackendError} from 'src/app/common/backendError';
 import {CertificateBundle} from "../../common/certificateBundle";
 
 @Component({
@@ -264,7 +265,7 @@ export class SrSearchComponent implements OnInit, AfterViewInit, OnDestroy {
                     fetchedItems = await this.itemManagerService.fetchListOfData(itemType, this.orgMrn, pageNumber, 100, secomSearchFilterObj);
                 } catch (error) {
                     console.error('Error fetching items:', error);
-                    this.notifier.notify('error.search.general', (error as any).message);
+                    this.notifySearchError(error);
                     return [];
                 }
             } else {
@@ -278,7 +279,7 @@ export class SrSearchComponent implements OnInit, AfterViewInit, OnDestroy {
                     fetchedItems = await this.itemManagerService.fetchListOfData(itemType, this.orgMrn, pageNumber, 100, undefined, secomRetrieveResultsObj);
                 } catch (error) {
                     console.error('Error fetching items:', error);
-                    this.notifier.notify('error.search.general', (error as any).message);
+                    this.notifySearchError(error);
                     return [];
                 }
             }
@@ -312,6 +313,22 @@ export class SrSearchComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
 
+    }
+
+    /**
+     * The registry answers 404 when a search matches nothing. That is a normal outcome,
+     * not a failure, so tell the user plainly; anything else shows the reason the backend gave.
+     */
+    private notifySearchError(error: any): void {
+        if (error?.status === 404) {
+            this.totalPages = 0;
+            this.totalElements = 0;
+            this.geometries = [];
+            this.geometryBacklink = [];
+            this.notifier.notify('info', 'No services matched your search.');
+            return;
+        }
+        this.notifier.notify('error', describeBackendError(error));
     }
 
     private toMinifiedPemList(pemBundle: string): string[] {
